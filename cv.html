@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Fábio Roberto</title>
+    <style>
+        /* Estilos para um CV de uma página, otimizado para PDF (A4) */
+        @page {
+            size: A4;
+            margin: 1.5cm; /* Margens do PDF */
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 9.5pt; /* Tamanho de fonte compacto */
+            line-height: 1.4;
+            color: #333;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Container principal */
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 180mm; /* Largura A4 menos margens */
+            margin: auto;
+        }
+
+        /* --- COLUNA DA ESQUERDA (CONTATO, SKILLS, FORMAÇÃO) --- */
+        .left-column {
+            width: 35%;
+            padding-right: 15px;
+            border-right: 1px solid #eee;
+        }
+
+        /* --- COLUNA DA DIREITA (NOME, RESUMO, EXPERIÊNCIA) --- */
+        .right-column {
+            width: 65%;
+            padding-left: 15px;
+        }
+
+        /* --- ESPAÇO PARA FOTO --- */
+        /* .photo é a classe usada quando há uma imagem; .photo-placeholder funciona como fallback visual */
+        .photo, .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 2%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 15px auto;
+            border: 1px solid #ddd;
+        }
+        /* fallback background quando não houver imagem definida */
+        .photo-placeholder { background-color: #eee; }
+        
+        /* --- CABEÇALHO DIREITA (NOME E TÍTULO) --- */
+        .header-right {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        .header-right h1 {
+            margin: 0;
+            font-size: 24pt;
+            font-weight: 600;
+            color: #222;
+        }
+        .header-right h2 {
+            margin: 0;
+            font-size: 13pt;
+            font-weight: 300;
+            color: #555;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* --- SEÇÕES --- */
+        .section {
+            margin-bottom: 15px;
+        }
+        .section h3 {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 6px;
+            text-transform: none;
+            letter-spacing: 0.2px;
+        }
+
+        /* --- SEÇÃO DE CONTATO (ESQUERDA) --- */
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .contact-list li {
+            margin-bottom: 6px;
+            font-size: 9pt;
+            /* Quebra links longos de forma menos agressiva */
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        .contact-list a {
+            color: #007bff; /* link azul */
+            text-decoration: none;
+        }
+        .contact-list a:visited {
+            color: #0056b3;
+        }
+        .contact-list a:hover,
+        .contact-list a:focus {
+            text-decoration: underline;
+            outline: 2px solid rgba(0,123,255,0.15);
+            outline-offset: 2px;
+        }
+
+        /* Inline contato: idade e local na mesma linha com separador e espaçamento */
+        .contact-inline { display: flex; align-items: center; gap: 6px; }
+        .contact-inline .sep { color: #999; margin: 0 6px; font-weight: 600; }
+
+        /* --- SEÇÃO DE STACK (ESQUERDA) --- */
+        .stack-section {
+            margin-bottom: 8px;
+        }
+        .stack-section h4 {
+            margin: 0 0 4px 0;
+            font-size: 10pt;
+            font-weight: bold;
+            color: #000;
+        }
+        .stack-section p {
+            margin: 0;
+            font-size: 9pt;
+            color: #444;
+        }
+
+        /* --- SEÇÃO DE FORMAÇÃO (ESQUERDA) --- */
+        .education-item {
+            margin-bottom: 8px;
+        }
+        .education-item p {
+            margin: 0 0 6px 0;
+            font-size: 9pt;
+            color: #333;
+        }
+        .education-item .degree {
+            font-weight: bold;
+        }
+        .education-item .institution, .education-item .status {
+            font-size: 9pt;
+            color: #444;
+        }
+
+        /* --- SEÇÃO DE RESUMO (DIREITA) --- */
+        .section p {
+            margin: 0 0 12px 0;
+            text-align: left; /* evita grandes lacunas entre palavras */
+            font-size: 10pt;
+            line-height: 1.45;
+            -webkit-hyphens: auto;
+            -moz-hyphens: auto;
+            hyphens: auto;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* --- SEÇÃO DE EXPERIÊNCIA / PROJETOS (DIREITA) --- */
+        .job {
+            margin-bottom: 12px;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+        .job-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #000;
+            margin: 0;
+        }
+        .job-date {
+            font-size: 9pt;
+            font-style: italic;
+            color: #555;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .job-company {
+            font-size: 10pt;
+            font-style: italic;
+            color: #444;
+            margin: 0 0 5px 0;
+        }
+        .job ul {
+            margin-top: 5px;
+            margin-bottom: 5px;
+            padding-left: 18px;
+        }
+        .job li {
+            margin-bottom: 3px;
+            text-align: left;
+            -webkit-hyphens: auto;
+            -moz-hyphens: auto;
+            hyphens: auto;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* @media print block disabled - printing will use on-screen styles so preview matches HTML
+           If you want a compact print version later, re-enable or replace this block with adjusted rules. */
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-column">
+            
+            <img src="perfil.jpeg" alt="Foto de Fábio Roberto" class="photo">
+
+            <section class="section">
+                <h3>Contato</h3>
+                <ul class="contact-list">
+                    <li class="contact-inline"><span class="age">Idade: 19</span><span class="sep">—</span><span class="location">Mossoró, RN</span></li>
+                    <li>+55 (84) 99215-2351</li>
+                    <li><a href="mailto:fabio.filho25453@alunos.ufersa.edu.br">fabio.filho25453@alunos.ufersa.edu.br</a></li>
+                    <li><a href="https://robertfabio.github.io/" target="_blank">robertfabio.github.io</a></li>
+                    <li><a href="https://www.linkedin.com/in/fábioroberto" target="_blank">linkedin.com/in/fábioroberto</a></li>
+                </ul>
+            </section>
+
+            <section class="section">
+                    <div class="stack-section">
+                    <h4>Front-End</h4>
+                    <p>React, TypeScript, Next.js, Vue3, Flutter, React Native, Redux, TailwindCSS, HTML5, CSS3</p>
+                    <h4>Back-End</h4>
+                    <p>Node.js, NestJS (Estudando), APIs REST, Firebase, Zod (Validação), Keycloak (Básico)</p>
+                </div>
+
+                <div class="stack-section">
+                    <h4>B. de Dados</h4>
+                    <p>Firebase, PostgreSQL, MongoDB, SQLite, MariaDB (Básico)</p>
+                </div>
+
+                <div class="stack-section">
+                    <h4>DevOps & Infra</h4>
+                    <p>Docker, Git (Versionamento), SSH, Metodologias Ágeis (SCRUM), Jest</p>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h3>Formação Acadêmica</h3>
+                
+                <div class="education-item">
+                    <p class="degree">B.Sc. em Ciência da Computação</p>
+                    <p class="institution">Univ. Federal Rural do Semi-Árido (UFERSA)</p>
+                    <p class="status">2025 - 2028 (2º semestre)</p>
+                </div>
+                
+                <div class="education-item">
+                    <p class="degree">B.Sc. em Administração</p>
+                    <p class="institution">Univ. Federal Rural do Semi-Árido (UFERSA)</p>
+                    <p class="status">2024 - 2025 (2 semestres cursados)</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="right-column">
+            
+            <header class="header-right">
+                <h1>Fábio Roberto</h1>
+                <h2>Estudante de Ciência da Computação | Desenvolvedor Full-Stack</h2>
+            </header>
+
+            <section class="section">
+                <h3>Resumo profissional</h3>
+                <p>
+                    Estudante de Ciência da Computação (2º semestre) e ex-estudante de Administração, com perfil de liderança e apaixonado por construir soluções full-stack. Experiência prática em projetos de iniciação científica e extensão, incluindo desenvolvimento e manutenção de APIs REST, criação de interfaces web e mobile (React, React Native, Flutter) com TypeScript, integração entre front-end e back-end, e gerenciamento de infraestrutura com Docker.
+                </p>
+            </section>
+
+            <section class="section">
+                <h3>Experiência profissional e projetos</h3>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Desenvolvedor Full-Stack (Iniciação Científica)</p>
+                        <p class="job-date">Outubro 2025 - presente</p>
+                    </div>
+                    <p class="job-company">Projeto Piloto Seguro</p>
+                    <ul>
+                        <li>Manutenção e correção do aplicativo (front-end), garantindo estabilidade e usabilidade com React Native.</li>
+                        <li>Criação e manutenção de ambientes de dev/prod "containerizados" com Docker.</li>
+                        <li>Gerenciamento de infraestrutura, incluindo configuração de servidor via SSH.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Desenvolvedor de Software (Projeto de Extensão)</p>
+                        <p class="job-date">Setembro 2025 - presente</p>
+                    </div>
+                    <p class="job-company">PET-Saúde SUS Digital</p>
+                    <ul>
+                        <li>Planejamento e desenvolvimento de soluções para digitalização dos setores de saúde em Mossoró, com foco em epidemiologia e controle de zoonoses.</li>
+                        <li>Melhoria do armazenamento e gestão de dados epidemiológicos para facilitar análises e respostas rápidas a surtos.</li>
+                        <li>Ferramentas para aumentar a produtividade dos trabalhadores de saúde (fluxos digitais, formulários otimizados, dashboards).</li>
+                        <li>Integração com sistemas existentes e APIs para garantir interoperabilidade e continuidade operacional.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Desenvolvedor VueJS</p>
+                        <p class="job-date">Agosto 2025 - presente</p>
+                    </div>
+                    <p class="job-company">Projeto Reurb</p>
+                    <ul>
+                        <li>Manutenção e desenvolvimento de novos endpoints em APIs REST com Node.js.</li>
+                        <li>Modelagem e consulta a bancos de dados PostgreSQL e MariaDB.</li>
+                        <li>(Atuação anterior): Refatoração de aplicação legada (Vue 2 para 3), otimizando performance.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Estagiário Financeiro</p>
+                        <p class="job-date">Jan 2025 - Fev 2025</p>
+                    </div>
+                    <p class="job-company">Secretaria de Educação de Mossoró</p>
+                    <ul>
+                        <li>Apoio em rotinas administrativas e financeiras do setor.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Designer Comercial</p>
+                        <p class="job-date">Maio 2024 - Junho 2024</p>
+                    </div>
+                    <p class="job-company">Infodigital (Apodi-RN)</p>
+                    <ul>
+                        <li>Atendimento ao cliente, foco em vendas e trabalho em equipe.</li>
+                        <li>Design de produtos utilizando CorelDRAW, Figma e Canva.</li>
+                    </ul>
+                </div>
+                </section>
+
+            <section class="section">
+                <h3>Liderança e projetos adicionais</h3>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Presidente - Centro Acadêmico de C. da Computação (CACC)</p>
+                        <p class="job-date">2025 - presente</p>
+                    </div>
+                    <ul>
+                        <li>Gestão de projetos e equipes (+10 membros) para organização de eventos (ex: CAPCOM), aplicando metodologias ágeis (SCRUM) para garantir entregas no prazo.</li>
+                    </ul>
+                </div>
+                
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Líder de Comunidade - Salt Valley (Comunidade DEV)</p>
+                        <p class="job-date">2025 - presente</p>
+                    </div>
+                    <ul>
+                        <li>Mentoria técnica em projetos de inovação e fomento do ecossistema de desenvolvimento regional.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <p class="job-title">Idealizador - UniVagas (Projeto de Startup)</p>
+                        <p class="job-date">Setembro 2025</p>
+                    </div>
+                    <ul>
+                        <li>Concepção e desenvolvimento (Flutter) de protótipo para uma plataforma de vagas e freelancers para universitários, apresentado em competição de startups.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
