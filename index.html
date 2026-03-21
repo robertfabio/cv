@@ -1,528 +1,567 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV - Fábio Roberto - React Native Developer</title>
-    <style>
-      @page {
-        size: A4;
-        margin: 1.2cm;
-      }
-      body {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 9.5pt;
-        line-height: 1.4;
-        color: #333;
-        background-color: #fff;
-        margin: 0;
-        padding: 0;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        position: relative;
-      }
 
-      .lang-toggle {
-        position: absolute;
-        top: 0;
-        right: 0;
-        font-size: 8pt;
-        font-weight: 700;
-        cursor: pointer;
-        padding: 4px 8px;
-        background: #f0f0f0;
-        border-radius: 4px;
-        color: #555;
-        z-index: 999;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Fábio Roberto - Full Stack Developer </title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.2cm;
+    }
 
-      .container {
-        display: flex;
-        width: 100%;
-        max-width: 190mm;
-        margin: auto;
-      }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.4;
+      color: #333;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
 
-      .left-column {
-        width: 32%;
-        padding-right: 15px;
-        border-right: 1px solid #eee;
-      }
+    .lang-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      font-size: 8pt;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      color: #555;
+      z-index: 999;
+    }
 
-      .right-column {
-        width: 68%;
-        padding-left: 15px;
-      }
+    .container {
+      display: flex;
+      width: 100%;
+      max-width: 190mm;
+      margin: auto;
+    }
 
-      .photo,
-      .photo-placeholder {
-        width: 100px;
-        height: 140px;
-        border-radius: 4px;
-        object-fit: cover;
-        display: block;
-        margin: 0 auto 15px auto;
-        border: 1px solid #ddd;
-      }
-      .photo-placeholder {
-        background-color: #f4f4f4;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #999;
-        font-size: 8pt;
-      }
+    .left-column {
+      width: 32%;
+      padding-right: 15px;
+      border-right: 1px solid #eee;
+    }
 
-      .header-right {
-        text-align: left;
-        margin-bottom: 15px;
-      }
-      .header-right h1 {
-        margin: 0;
-        font-size: 26pt;
-        font-weight: 700;
-        color: #1a1a1a;
-        letter-spacing: -0.5px;
-      }
-      .header-right h2 {
-        margin: 4px 0 0 0;
-        font-size: 12pt;
-        font-weight: 400;
-        color: #007bff;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
+    .right-column {
+      width: 68%;
+      padding-left: 15px;
+    }
 
-      .section {
-        margin-bottom: 18px;
-      }
-      .section h3 {
-        font-size: 11pt;
-        font-weight: 700;
-        color: #1a1a1a;
-        margin-top: 0;
-        margin-bottom: 10px;
-        border-bottom: 2px solid #f0f0f0;
-        padding-bottom: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
+    .photo,
+    .photo-placeholder {
+      width: 100px;
+      height: 140px;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 15px auto;
+      border: 1px solid #ddd;
+    }
 
-      .contact-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-      .contact-list li {
-        margin-bottom: 6px;
-        font-size: 9pt;
-        display: flex;
-        align-items: center;
-      }
-      .contact-list a {
-        color: #444;
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-      .contact-list a:hover {
-        color: #007bff;
-        text-decoration: underline;
-      }
+    .photo-placeholder {
+      background-color: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 8pt;
+    }
 
-      .stack-section {
-        margin-bottom: 12px;
-      }
-      .stack-section h4 {
-        margin: 0 0 4px 0;
-        font-size: 9.5pt;
-        font-weight: 700;
-        color: #000;
-      }
-      .stack-section p {
-        margin: 0;
-        font-size: 9pt;
-        color: #555;
-        line-height: 1.3;
-      }
+    .header-right {
+      text-align: left;
+      margin-bottom: 15px;
+    }
 
-      .education-item {
-        margin-bottom: 10px;
-      }
-      .education-item .degree {
-        font-weight: 700;
-        display: block;
-        color: #222;
-      }
-      .education-item .institution {
-        font-size: 8.5pt;
-        color: #555;
-        display: block;
-      }
-      .education-item .status {
-        font-size: 8pt;
-        color: #777;
-        font-style: italic;
-      }
+    .header-right h1 {
+      margin: 0;
+      font-size: 26pt;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
 
-      .summary-text {
-        margin: 0;
-        text-align: left;
-        font-size: 10pt;
-        line-height: 1.5;
-        color: #444;
-      }
+    .header-right h2 {
+      margin: 4px 0 0 0;
+      font-size: 12pt;
+      font-weight: 400;
+      color: #007bff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
-      .job {
-        margin-bottom: 14px;
-      }
-      .job-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 2px;
-      }
-      .job-title {
-        font-size: 10.5pt;
-        font-weight: 700;
-        color: #222;
-        margin: 0;
-      }
-      .job-date {
-        font-size: 9pt;
-        font-weight: 500;
-        color: #666;
-        margin: 0;
-        white-space: nowrap;
-      }
-      .job-company {
-        font-size: 9.5pt;
-        font-style: italic;
-        color: #007bff;
-        margin: 0 0 4px 0;
-        font-weight: 500;
-      }
-      .job ul {
-        margin-top: 4px;
-        margin-bottom: 4px;
-        padding-left: 16px;
-      }
-      .job li {
-        margin-bottom: 3px;
-        text-align: left;
-        font-size: 9.5pt;
-        color: #444;
-        line-height: 1.4;
-      }
+    .section {
+      margin-bottom: 18px;
+    }
 
-      .tech-badge {
-        display: inline-block;
-        background: #f0f0f0;
-        color: #555;
-        font-size: 7.5pt;
-        padding: 1px 4px;
-        border-radius: 3px;
-        margin-right: 3px;
-        font-weight: 600;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="lang-toggle" onclick="toggleLanguage()">
-      <span id="lang-label">PT-BR</span>
+    .section h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-top: 0;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-list li {
+      margin-bottom: 6px;
+      font-size: 9pt;
+      display: flex;
+      align-items: center;
+    }
+
+    .contact-list a {
+      color: #444;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-list a:hover {
+      color: #007bff;
+      text-decoration: underline;
+    }
+
+    .stack-section {
+      margin-bottom: 12px;
+    }
+
+    .stack-section h4 {
+      margin: 0 0 4px 0;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .stack-section p {
+      margin: 0;
+      font-size: 9pt;
+      color: #555;
+      line-height: 1.3;
+    }
+
+    .education-item {
+      margin-bottom: 10px;
+    }
+
+    .education-item .degree {
+      font-weight: 700;
+      display: block;
+      color: #222;
+    }
+
+    .education-item .institution {
+      font-size: 8.5pt;
+      color: #555;
+      display: block;
+    }
+
+    .education-item .status {
+      font-size: 8pt;
+      color: #777;
+      font-style: italic;
+    }
+
+    .summary-text {
+      margin: 0;
+      text-align: left;
+      font-size: 10pt;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .job {
+      margin-bottom: 14px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .job-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #222;
+      margin: 0;
+    }
+
+    .job-date {
+      font-size: 9pt;
+      font-weight: 500;
+      color: #666;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .job-company {
+      font-size: 9.5pt;
+      font-style: italic;
+      color: #007bff;
+      margin: 0 0 4px 0;
+      font-weight: 500;
+    }
+
+    .job ul {
+      margin-top: 4px;
+      margin-bottom: 4px;
+      padding-left: 16px;
+    }
+
+    .job li {
+      margin-bottom: 3px;
+      text-align: left;
+      font-size: 9.5pt;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      background: #f0f0f0;
+      color: #555;
+      font-size: 7.5pt;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-right: 3px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="lang-toggle" onclick="toggleLanguage()">
+    <span id="lang-label">PT-BR</span>
+  </div>
+  <div class="container">
+    <div class="left-column">
+      <img src="perfil.jpg" alt="Fábio Roberto" class="photo" />
+
+      <section class="section">
+        <h3><span class="en">Contact</span><span class="pt" style="display:none">Contato</span></h3>
+        <ul class="contact-list">
+          <li>Mossoró, RN, <span class="en">Brazil</span><span class="pt" style="display:none">Brasil</span></li>
+          <li>+55 (84) 99215-2351</li>
+          <li>
+            <a href="mailto:fabio.filho25453@alunos.ufersa.edu.br">fabio.filho25453@alunos.ufersa.edu.br</a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/fábioroberto" target="_blank">linkedin.com/in/fábioroberto</a>
+          </li>
+          <li>
+            <a href="https://github.com/robertfabio" target="_blank">github.com/robertfabio</a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h3><span class="en">Technical Skills</span><span class="pt" style="display:none">Habilidades Técnicas</span>
+        </h3>
+
+        <div class="stack-section">
+          <h4>Front-End</h4>
+          <p>
+            React.js, Next.js (SSR/SSG), TypeScript, Vite, Vue2/Vue3.js. Context API, shadcn/ui, TailwindCSS, Styled Components.
+            <span class="en">Solid knowledge of SEO principles.</span><span class="pt" style="display:none">Sólido conhecimento em princípios de SEO.</span>
+          </p>
+        </div>
+
+        <div class="stack-section">
+          <h4><span class="en">Back-End</span><span class="pt" style="display:none">Back-End</span>
+          </h4>
+          <p>
+            <span class="en">Node.js, Express.js, RESTful APIs. Golang. Java SpringBoot (CRUD basics).</span>
+            <span class="pt" style="display:none">Node.js, Express.js, APIs RESTful. Golang. Java SpringBoot (CRUD básico).</span>
+          </p>
+        </div>
+
+        <div class="stack-section">
+          <h4><span class="en">Architecture Patterns</span><span class="pt" style="display:none">Padrões de Arquitetura</span></h4>
+          <p>
+            <span class="en">Monolith, Modular Monolith, Microservices, DDD, Clean Architecture, MVC.</span>
+            <span class="pt" style="display:none">Monolito, Monolito Modular, Microsserviços, DDD, Arquitetura Limpa, MVC.</span>
+          </p>
+        </div>
+
+        <div class="stack-section">
+          <h4><span class="en">Mobile</span><span class="pt" style="display:none">Mobile</span></h4>
+          <p>
+            <span class="en">React Native, Flutter. API consumption, mobile-first architecture.</span>
+            <span class="pt" style="display:none">React Native, Flutter. Consumo de APIs, arquitetura mobile-first.</span>
+          </p>
+        </div>
+
+        <div class="stack-section">
+          <h4><span class="en">Databases &amp; DevOps</span><span class="pt" style="display:none">Bancos de Dados &amp; DevOps</span></h4>
+          <p>
+            <span class="en">PostgreSQL, MySQL, MariaDB, Redis. Docker, CI/CD pipelines, VPS management, Linux.</span>
+            <span class="pt" style="display:none">PostgreSQL, MySQL, MariaDB, Redis. Docker, pipelines CI/CD, gerenciamento de VPS, Linux.</span>
+          </p>
+        </div>
+
+        <div class="stack-section">
+          <h4><span class="en">Languages, Tools &amp; Practices</span><span class="pt" style="display:none">Linguagens,
+              Ferramentas e Práticas</span></h4>
+          <p>
+            JavaScript (ES6+), Go, Java, HTML5, CSS3, Git, Clean Code, REST, Unit Testing, Test Automation, Load Testing.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3><span class="en">Education</span><span class="pt" style="display:none">Educação</span></h3>
+
+        <div class="education-item">
+          <span class="degree"><span class="en">B.Sc. Computer Science</span><span class="pt" style="display:none">B.Sc.
+              Ciência da Computação</span></span>
+          <span class="institution">UFERSA</span>
+          <span class="status"><span class="en">Currently Enrolled</span><span class="pt"
+              style="display:none">Atualmente Matriculado</span></span>
+        </div>
+
+        <div class="education-item">
+          <span class="degree"><span class="en">B.Sc. Administration</span><span class="pt" style="display:none">B.Sc.
+              Administração</span></span>
+          <span class="institution">UFERSA</span>
+          <span class="status"><span class="en">Partial (2024-2025)</span><span class="pt" style="display:none">Parcial
+              (2024-2025)</span></span>
+        </div>
+      </section>
     </div>
-    <div class="container">
-      <div class="left-column">
-        <img src="perfil.jpg" alt="Fábio Roberto" class="photo" />
 
-        <section class="section">
-          <h3><span class="en">Contact</span><span class="pt" style="display:none">Contato</span></h3>
-          <ul class="contact-list">
-            <li>Mossoró, RN, <span class="en">Brazil</span><span class="pt" style="display:none">Brasil</span></li>
-            <li>+55 (84) 99215-2351</li>
+    <div class="right-column">
+      <header class="header-right">
+        <h1>Fábio Roberto</h1>
+        <h2><span class="en">Fullstack Developer | React, Next, React Native, Node, Golang</span><span class="pt" style="display:none">Desenvolvedor Fullstack <br> React, Next, React Native, Node, Golang</span></h2>
+      </header>
+
+      <section class="section">
+        <h3><span class="en">Professional Summary</span><span class="pt" style="display:none">Resumo Profissional</span>
+        </h3>
+        <p class="summary-text">
+          <span class="en">Full Stack Developer specializing in JavaScript/TypeScript ecosystem with React, Next.js, React Native, and Node.js for end-to-end web and mobile solutions. Proficient in Golang for scalable backend systems with microservices architecture. Delivers production-ready applications with Clean Code principles, DDD, and design patterns. Experienced building systems across Healthcare and ERP domains with Docker containerization and CI/CD automation. Focused on creating high-performance, maintainable solutions.</span>
+          <span class="pt" style="display:none">Desenvolvedor Full Stack especializado no ecossistema JavaScript/TypeScript com React, Next.js, React Native e Node.js para soluções web e mobile ponta a ponta. Proficiente em Golang para sistemas backend escalaveis com arquitetura de microsservicos. Entrega aplicacoes prontas para producao com principios de Clean Code, DDD e design patterns. Experiente em sistemas nos dominios de Healthcare e ERP com containerizacao Docker e automacao CI/CD. Focado em criar solucoes de alta performance e manutenibilidade.</span>
+        </p>
+      </section>
+
+      <section class="section">
+        <h3><span class="en">Work Experience</span><span class="pt" style="display:none">Experiência Profissional</span>
+        </h3>
+
+         <div class="job">
+          <div class="job-header">
+            <p class="job-title">
+              <span class="en">Software Engineer - Consultant (On-Demand Services)</span>
+              <span class="pt" style="display:none">Engenheiro de Software - Consultor (Serviços por Demanda)</span>
+            </p>
+            <p class="job-date"><span class="en">Feb 2026 - Present</span><span class="pt" style="display:none">Fev 2026
+                - Presente</span></p>
+          </div>
+          <p class="job-company"><span class="en">Confidential</span><span class="pt" style="display:none">Confidencial</span></p>
+          <ul>
             <li>
-              <a href="mailto:fabio.filho25453@alunos.ufersa.edu.br"
-                >fabio.filho25453@alunos.ufersa.edu.br</a
-              >
+              <span class="en">Serve as a consultant delivering end-to-end backend engineering solutions using <strong>Node.js &amp; Express.js</strong> for a high-scale platform serving <strong>~800K distributed users</strong> across <strong>4 production servers</strong>.</span>
+              <span class="pt" style="display:none">Atua como consultor entregando soluções de engenharia de backend usando <strong>Node.js &amp; Express.js</strong> para uma plataforma em larga escala com ~900K usuários distribuídos.</span>
             </li>
             <li>
-              <a href="https://www.linkedin.com/in/fábioroberto" target="_blank"
-                >linkedin.com/in/fábioroberto</a
-              >
+              <span class="en">Resolved critical production <strong>race condition</strong> issues and executed <strong>database migration</strong> strategies to ensure data consistency and zero-downtime deployments.</span>
+              <span class="pt" style="display:none">Resolveu problemas críticos de <strong>race condition</strong> em produção e executou estratégias de <strong>migração de banco de dados</strong> garantindo consistência de dados e deploys sem downtime.</span>
             </li>
             <li>
-              <a href="https://github.com/robertfabio" target="_blank"
-                >github.com/robertfabio</a
-              >
+              <span class="en">Professionalized application deployment and infrastructure using <strong>Docker containerization</strong>, improving system scalability, code quality through standardized environments, and establishing reliable CI/CD pipelines.</span>
+              <span class="pt" style="display:none">Profissionalizou deployment e infraestrutura da aplicação usando <strong>containerização Docker</strong>, melhorando escalabilidade, qualidade de código por ambientes padronizados e estabelecendo pipelines CI/CD confiáveis.</span>
+            </li>
+            <li>
+              <span class="en">Implement and maintain <strong>QA testing strategies</strong>: unit tests, automated test suites, and <strong>load testing</strong> to ensure system reliability and code quality standards.</span>
+              <span class="pt" style="display:none">Implementa e mantém <strong>estratégias de QA</strong>: testes unitários, suites de testes automatizados e <strong>testes de carga</strong> para garantir confiabilidade e padrões de qualidade de código.</span>
+            </li>
+            <li>
+              <span class="en">Actively involved in another complex, proprietary backend system leveraging <strong>Golang</strong>, contributing to architectural decisions and system optimization.</span>
+              <span class="pt" style="display:none">Envolvido ativamente em outro sistema backend complexo e proprietário utilizando <strong>Golang</strong>, contribuindo em decisões arquiteturais e otimização do sistema.</span>
             </li>
           </ul>
-        </section>
+        </div>
 
-        <section class="section">
-          <h3><span class="en">Technical Skills</span><span class="pt" style="display:none">Habilidades Técnicas</span></h3>
-
-          <div class="stack-section">
-            <h4>Front-End Core</h4>
-            <p>
-              React.js, Next.js (SSR/SSG), TypeScript, Vite, React Router 7.
-              <span class="en">Solid understanding of SEO principles.</span><span class="pt" style="display:none">Sólido conhecimento em princípios de SEO.</span>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title">
+              Mobile Developer
             </p>
+            <p class="job-date"><span class="en">Oct 2025 - Dec 2025</span><span class="pt" style="display:none">Out 2025 - Dez 2025</span></p>
           </div>
+          <p class="job-company">Projeto Piloto Seguro</p>
+          <ul>
+            <li>
+              <span class="en">Led the maintenance and optimization of a React Native mobile application, ensuring 99% crash-free sessions.</span>
+              <span class="pt" style="display:none">Liderou a manutenção e otimização de um aplicativo móvel React Native, garantindo sessões 99% livres de falhas.</span>
+            </li>
+            <li>
+              <span class="en">Designed and managed containerized development environments using Docker to standardize deployments and improve application stability.</span>
+              <span class="pt" style="display:none">Projetou e gerenciou ambientes de desenvolvimento containerizados com Docker para padronizar implantações e melhorar estabilidade.</span>
+            </li>
+            <li>
+              <span class="en">Managed Linux infrastructure via SSH for production and staging environments.</span>
+              <span class="pt" style="display:none">Gerenciou infraestrutura Linux via SSH para ambientes de produção e staging.</span>
+            </li>
+          </ul>
+        </div>
 
-          <div class="stack-section">
-            <h4><span class="en">State & Styling</span><span class="pt" style="display:none">Estado e Estilização</span></h4>
-            <p>
-              Redux Toolkit, Context API, Chakra UI, TailwindCSS, Styled Components.
-            </p>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title"><span class="en">Full-Stack Developer</span><span class="pt" style="display:none">Desenvolvedor Full-Stack</span></p>
+            <p class="job-date"><span class="en">Sep 2025 - Present</span><span class="pt" style="display:none">Set 2025
+                - Presente</span></p>
           </div>
+          <p class="job-company">PET-Saúde SUS Digital (CCZ Extension Project)</p>
+          <ul>
+            <li>
+              <span class="en">Developed external systems for the Zoonosis Control Center (CCZ), specializing in <strong>front-end with Next.js and React</strong> to modernize epidemiological data management with responsive dashboards.</span>
+              <span class="pt" style="display:none">Desenvolveu sistemas externos para o Centro de Controle de Zoonoses (CCZ), especializando-se em <strong>front-end com Next.js e React</strong> para modernizar gestão de dados epidemiológicos com painéis responsivos.</span>
+            </li>
+            <li>
+              <span class="en">Back-end developed with <strong>Java Spring Boot</strong>, creating RESTful APIs to integrate legacy systems and ensure data interoperability across platforms.</span>
+              <span class="pt" style="display:none">Back-end desenvolvido com <strong>Java Spring Boot</strong>, criando APIs RESTful para integrar sistemas legados e garantir interoperabilidade de dados em diferentes plataformas.</span>
+            </li>
+            <li>
+              <span class="en">Architected mobile-first digital solutions and implemented responsive UI components for improved user experience and accessibility in epidemiological workflows.</span>
+              <span class="pt" style="display:none">Arquitetou soluções digitais mobile-first e implementou componentes UI responsivos para melhor experiência do usuário e acessibilidade em fluxos epidemiológicos.</span>
+            </li>
+          </ul>
+        </div>
 
-          <div class="stack-section">
-            <h4><span class="en">Best Practices</span><span class="pt" style="display:none">Boas Práticas</span></h4>
-            <p>
-              Clean Code, REST API integration, Component Lifecycle, <span class="en">Performance Optimization.</span><span class="pt" style="display:none">Otimização de Performance.</span>
-            </p>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title"><span class="en">Web Developer</span><span class="pt" style="display:none">Web Developer</span></p>
+            <p class="job-date"><span class="en">Aug 2025 - Dec 2025</span><span class="pt" style="display:none">Ago
+                2025 - Dez 2025</span></p>
           </div>
+          <p class="job-company">REURB Fortaleza</p>
+          <ul>
+            <li>
+              <span class="en">Specialized in <strong>Vue.js frontend development</strong>, executing massive code migration from <strong>Vue 2 to Vue 3</strong> of <strong>30K+ lines of code</strong>, significantly improving code maintainability and modern best practices.</span>
+              <span class="pt" style="display:none">Especializado em <strong>desenvolvimento frontend com Vue.js</strong>, executando migração em massa de <strong>Vue 2 para Vue 3</strong> de <strong>30K+ linhas de código</strong>, melhorando significativamente manutenibilidade e melhores práticas.</span>
+            </li>
+            <li>
+              <span class="en">Utilized <strong>GitLab with GitFlow</strong> conventions to safely manage branching, code reviews, and deployments following strict collaborative standards for stable and clean code merges.</span>
+              <span class="pt" style="display:none">Utilizou <strong>GitLab com GitFlow</strong> para gerenciar ramificações, code reviews e deployments seguindo padrões colaborativos rigorosos para merges seguros e código limpo.</span>
+            </li>
+            <li>
+              <span class="en">Researched and evaluated backend solutions using <strong>Node.js</strong> to optimize API integration with frontend components while maintaining clean separation of concerns and code organization.</span>
+              <span class="pt" style="display:none">Pesquisou e avaliou soluções de backend com <strong>Node.js</strong> para otimizar integração de APIs com componentes frontend mantendo separação de responsabilidades e organização de código.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-          <div class="stack-section">
-            <h4><span class="en">Languages & Tools</span><span class="pt" style="display:none">Linguagens e Ferramentas</span></h4>
-            <p>
-              JavaScript (ES6+), HTML5, CSS3, Git, Docker.
-              <span class="en">Portuguese (Native), English (Technical).</span><span class="pt" style="display:none">Português (Nativo), Inglês (Técnico).</span>
-            </p>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title">Portal CC (UFERSA)</p>
           </div>
-        </section>
-
-        <section class="section">
-          <h3><span class="en">Education</span><span class="pt" style="display:none">Educação</span></h3>
-
-          <div class="education-item">
-            <span class="degree"><span class="en">B.Sc. Computer Science</span><span class="pt" style="display:none">B.Sc. Ciência da Computação</span></span>
-            <span class="institution">UFERSA</span>
-            <span class="status"><span class="en">Currently Enrolled</span><span class="pt" style="display:none">Atualmente Matriculado</span></span>
-          </div>
-
-          <div class="education-item">
-            <span class="degree"><span class="en">B.Sc. Administration</span><span class="pt" style="display:none">B.Sc. Administração</span></span>
-            <span class="institution">UFERSA</span>
-            <span class="status"><span class="en">Partial (2024-2025)</span><span class="pt" style="display:none">Parcial (2024-2025)</span></span>
-          </div>
-        </section>
-      </div>
-
-      <div class="right-column">
-        <header class="header-right">
-          <h1>Fábio Roberto</h1>
-          <h2>Front-End Developer | React & Next.js</h2>
-        </header>
-
-        <section class="section">
-          <h3><span class="en">Professional Summary</span><span class="pt" style="display:none">Resumo Profissional</span></h3>
-          <p class="summary-text">
-            <span class="en">Front-End Developer specializing in the <strong>React ecosystem</strong>, with a strong focus on <strong>Next.js</strong>, <strong>SSR</strong>, and <strong>SEO</strong> optimization. 
-            Proficient in modern state management (<strong>Redux</strong>, <strong>Context API</strong>) and building responsive user interfaces with <strong>Chakra UI</strong>, TailwindCSS, and <strong>Vite</strong>.  
-            Committed to <strong>Clean Code</strong> principles, REST API best practices, and delivering high-performance web applications.</span>
-            <span class="pt" style="display:none">Desenvolvedor Front-End especializado no <strong>ecossistema React</strong>, com forte foco em <strong>Next.js</strong>, <strong>SSR</strong> e otimização de <strong>SEO</strong>.
-            Proficiente em gerenciamento de estado moderno (<strong>Redux</strong>, <strong>Context API</strong>) e construção de interfaces responsivas com <strong>Chakra UI</strong>, TailwindCSS e <strong>Vite</strong>.
-            Comprometido com princípios de <strong>Clean Code</strong>, boas práticas de API REST e entrega de aplicações web de alta performance.</span>
+          <p style="font-size: 8.5pt; color: #666; margin-bottom: 4px">
+            <span class="tech-badge">Go</span>
+            <span class="tech-badge">Fiber</span>
+            <span class="tech-badge">Next.js</span>
+            <span class="tech-badge">TypeScript</span>
+            <span class="tech-badge">PostgreSQL</span>
+            <span class="tech-badge">Docker</span>
+            <span class="tech-badge">Linux</span>
           </p>
-        </section>
+          <ul>
+            <li>
+              <span class="en">Full stack platform with <strong>modular monolith architecture</strong>, <strong>RESTful APIs and WebSocket</strong> implementation for real-time social media features using <strong>Go (Fiber)</strong> back-end with <strong>Clean Architecture, DDD, and MVC patterns</strong>, combined with performant <strong>Next.js/React</strong> front-end.</span>
+              <span class="pt" style="display:none">Plataforma full stack com <strong>arquitetura monolito modular</strong>, implementação de <strong>APIs RESTful e WebSocket</strong> para recursos de rede social em tempo real usando back-end em <strong>Go (Fiber)</strong> com <strong>Arquitetura Limpa, DDD e MVC</strong>, combinado com front-end em <strong>Next.js/React</strong>.</span>
+            </li>
+            <li>
+              <span class="en"><strong>Built entire infrastructure from scratch</strong>: provisioned <strong>Linux server</strong>, configured VPS environment, implemented Docker containerization, CI/CD pipelines, and database management for production deployment.</span>
+              <span class="pt" style="display:none"><strong>Construiu infraestrutura inteira do zero</strong>: provisionou <strong>servidor Linux</strong>, configurou ambiente VPS, implementou containerização Docker, pipelines CI/CD e gerenciamento de banco de dados para deployment em produção.</span>
+            </li>
+            <li>
+              <span class="en">Optimized database queries, views, and Redis caching; deployed containerized environments ensuring high performance, security, and system reliability across multiple domains (news, forum, auth).</span>
+              <span class="pt" style="display:none">Otimizou queries de banco de dados, views e Redis para cache; deployou ambientes containerizados garantindo alta performance, segurança e confiabilidade do sistema em múltiplos domínios (news, forum, auth).</span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <section class="section">
-          <h3><span class="en">Work Experience</span><span class="pt" style="display:none">Experiência Profissional</span></h3>
+      <section class="section">
+        <h3><span class="en">Community &amp; Leadership</span><span class="pt" style="display:none">Comunidade &amp; Liderança</span></h3>
 
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">
-                Full-Stack Developer (Research Initiative)
-              </p>
-              <p class="job-date"><span class="en">Oct 2025 - Present</span><span class="pt" style="display:none">Out 2025 - Presente</span></p>
-            </div>
-            <p class="job-company">Projeto Piloto Seguro</p>
-            <ul>
-              <li>
-                <span class="en">Lead the maintenance and optimization of a React Native mobile
-                application, ensuring 99% crash-free sessions.</span>
-                <span class="pt" style="display:none">Lidero a manutenção e otimização de um aplicativo móvel React Native, garantindo sessões 99% livres de falhas.</span>
-              </li>
-              <li>
-                <span class="en">Designed a containerized development environment using
-                <strong>Docker</strong> to standardize deployments.</span>
-                <span class="pt" style="display:none">Projetei um ambiente de desenvolvimento containerizado usando <strong>Docker</strong> para padronizar implantações.</span>
-              </li>
-              <li>
-                <span class="en">Managed Linux infrastructure via SSH for production and staging
-                environments.</span>
-                <span class="pt" style="display:none">Gerenciei infraestrutura Linux via SSH para ambientes de produção e staging.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">Software Developer</p>
-              <p class="job-date"><span class="en">Sep 2025 - Present</span><span class="pt" style="display:none">Set 2025 - Presente</span></p>
-            </div>
-            <p class="job-company">PET-Saúde SUS Digital (Extension Project)</p>
-            <ul>
-              <li>
-                <span class="en">Architecting mobile-first digital solutions to modernize health
-                data management for the Zoonosis Control Center (CCZ).</span>
-                <span class="pt" style="display:none">Arquiteto soluções digitais mobile-first para modernizar a gestão de dados de saúde do Centro de Controle de Zoonoses (CCZ).</span>
-              </li>
-              <li>
-                <span class="en">Developed responsive interfaces for epidemiological dashboards
-                using <strong>React</strong> and <strong>TypeScript</strong>.</span>
-                <span class="pt" style="display:none">Desenvolvi interfaces responsivas para painéis epidemiológicos usando <strong>React</strong> e <strong>TypeScript</strong>.</span>
-              </li>
-              <li>
-                <span class="en">Integrated legacy health systems with modern RESTful APIs to
-                improve data interoperability.</span>
-                <span class="pt" style="display:none">Integrei sistemas de saúde legados com APIs RESTful modernas para melhorar a interoperabilidade de dados.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">VueJS Developer</p>
-              <p class="job-date"><span class="en">Aug 2025 - Dec 2025</span><span class="pt" style="display:none">Ago 2025 - Dez 2025</span></p>
-            </div>
-            <p class="job-company">REURB Project</p>
-            <ul>
-              <li>
-                <span class="en">Built and optimized backend endpoints using
-                <strong>Node.js</strong> and PostgreSQL.</span>
-                <span class="pt" style="display:none">Construí e otimizei endpoints de backend usando <strong>Node.js</strong> e PostgreSQL.</span>
-              </li>
-              <li>
-                <span class="en">Successfully refactored legacy frontend code from Vue 2 to Vue 3
-                (Composition API), improving load times by 30%.</span>
-                <span class="pt" style="display:none">Refatorei com sucesso código frontend legado de Vue 2 para Vue 3 (Composition API), melhorando tempos de carregamento em 30%.</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="section">
-          <h3><span class="en">Key Projects</span><span class="pt" style="display:none">Projetos Chave</span></h3>
-
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">QRZ-Fix (Grupo Queiroz)</p>
-            </div>
-            <p style="font-size: 8.5pt; color: #666; margin-bottom: 4px">
-              <span class="tech-badge">IT Support</span>
-              <span class="tech-badge">Maintenance</span>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title">
+              <span class="en">Founder &amp; President - Academic Computing Center</span>
+              <span class="pt" style="display:none">Fundador &amp; Presidente - Centro Acadêmico de Computação</span>
             </p>
-            <ul>
-              <li>
-                <span class="en">Developed and maintained IT support infrastructure for Grupo Queiroz.</span>
-                <span class="pt" style="display:none">Desenvolvimento e manutenção da infraestrutura de suporte de TI para o Grupo Queiroz, garantindo estabilidade operacional.</span>
-              </li>
-            </ul>
           </div>
+          <p class="job-company">UFERSA</p>
+          <ul>
+            <li>
+              <span class="en">Founded and lead the Academic Computing Center, managing institutional initiatives, technical workshops, and fostering collaboration among Computer Science students.</span>
+              <span class="pt" style="display:none">Fundou e lidera o Centro Acadêmico de Computação, gerenciando iniciativas institucionais, workshops técnicos e promovendo colaboração entre alunos de Ciência da Computação.</span>
+            </li>
+          </ul>
+        </div>
 
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">Finan</p>
-            </div>
-            <p style="font-size: 8.5pt; color: #666; margin-bottom: 4px">
-              <span class="tech-badge">React Native</span>
-              <span class="tech-badge">Finance</span>
+        <div class="job">
+          <div class="job-header">
+            <p class="job-title">
+              <span class="en">Dev Lead - Salt Valley Community</span>
+              <span class="pt" style="display:none">Líder Dev - Comunidade Salt Valley</span>
             </p>
-            <ul>
-              <li>
-                <span class="en">Mobile application for personal finance management, focused on intuitive UX.</span>
-                <span class="pt" style="display:none">Aplicativo móvel para gestão de finanças pessoais utilizando React Native, focado em UX intuitiva e performance.</span>
-              </li>
-            </ul>
           </div>
+          <p class="job-company"><span class="en">Mossoró's Largest Entrepreneurship &amp; Innovation Hub</span><span class="pt" style="display:none">Maior Hub de Empreendedorismo &amp; Inovação de Mossoró</span></p>
+          <ul>
+            <li>
+              <span class="en">Lead developer initiatives and technical mentorship within the largest entrepreneurship and innovation community in Mossoró, fostering tech-driven startups and collaborative learning.</span>
+              <span class="pt" style="display:none">Lidera iniciativas de desenvolvimento e mentoria técnica na maior comunidade de empreendedorismo e inovação de Mossoró, promovendo startups tech-driven e aprendizado colaborativo.</span>
+            </li>
+          </ul>
+          </ul>
+        </div>
 
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">Nicho Solar</p>
-            </div>
-            <p style="font-size: 8.5pt; color: #666; margin-bottom: 4px">
-              <span class="tech-badge">Static Site</span>
-              <span class="tech-badge">Branding</span>
-            </p>
-            <ul>
-              <li>
-                <span class="en">High-performance static website developed for a solar energy brand.</span>
-                <span class="pt" style="display:none">Site estático de alta performance desenvolvido para uma marca de energia solar, focado em conversão e SEO.</span>
-              </li>
-            </ul>
-          </div>
+      </section>
 
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">CACC (UFERSA)</p>
-            </div>
-            <p style="font-size: 8.5pt; color: #666; margin-bottom: 4px">
-              <span class="tech-badge">Windows 95 Design</span>
-              <span class="tech-badge">Web Design</span>
-            </p>
-            <ul>
-              <li>
-                <span class="en">Unique website with Windows 95 aesthetics for the Computer Science Academic Center.</span>
-                <span class="pt" style="display:none">Website com design único inspirado no Windows 95 para o Centro Acadêmico de Ciência da Computação.</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="section">
-          <h3><span class="en">Leadership & Community</span><span class="pt" style="display:none">Liderança & Comunidade</span></h3>
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">
-                <span class="en">President @ Academic Center of Computer Science (CACC)</span><span class="pt" style="display:none">Presidente @ Centro Acadêmico de Ciência da Computação (CACC)</span>
-              </p>
-              <p class="job-date"><span class="en">2025 - Present</span><span class="pt" style="display:none">2025 - Presente</span></p>
-            </div>
-            <ul>
-              <li>
-                <span class="en">Leading a team of 10+ students to organize tech events (CAPCOM)
-                using Agile methodologies (SCRUM).</span>
-                <span class="pt" style="display:none">Liderando uma equipe de 10+ estudantes para organizar eventos de tecnologia (CAPCOM) usando metodologias Ágeis (SCRUM).</span>
-              </li>
-            </ul>
-          </div>
-          <div class="job">
-            <div class="job-header">
-              <p class="job-title">Community Leader @ Salt Valley Dev</p>
-              <p class="job-date"><span class="en">2025 - Present</span><span class="pt" style="display:none">2025 - Presente</span></p>
-            </div>
-            <ul>
-              <li>
-                <span class="en">Fostering the local developer ecosystem through mentorships and
-                technical workshops.</span>
-                <span class="pt" style="display:none">Fomentando o ecossistema local de desenvolvedores através de mentorias e workshops técnicos.</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </div>
     </div>
-    <script>
-      function toggleLanguage() {
-        const enElements = document.querySelectorAll('.en');
-        const ptElements = document.querySelectorAll('.pt');
-        const label = document.getElementById('lang-label');
-        
-        const isEnglish = label.innerText === 'PT-BR'; // If label says PT-BR, we are currently in EN mode (offering switch to PT)
+  </div>
+  <script>
+    function toggleLanguage() {
+      const enElements = document.querySelectorAll('.en');
+      const ptElements = document.querySelectorAll('.pt');
+      const label = document.getElementById('lang-label');
 
-        if (isEnglish) {
-          // Switch to Portuguese
-          enElements.forEach(el => el.style.display = 'none');
-          ptElements.forEach(el => el.style.display = 'inline'); // or block depending on context, relying on browser default or inherited
-          label.innerText = 'ENG';
-        } else {
-          // Switch to English
-          ptElements.forEach(el => el.style.display = 'none');
-          enElements.forEach(el => el.style.display = 'inline');
-          label.innerText = 'PT-BR';
-        }
+      const isEnglish = label.innerText === 'PT-BR'; // If label says PT-BR, we are currently in EN mode (offering switch to PT)
+
+      if (isEnglish) {
+        // Switch to Portuguese
+        enElements.forEach(el => el.style.display = 'none');
+        ptElements.forEach(el => el.style.display = 'inline'); // or block depending on context, relying on browser default or inherited
+        label.innerText = 'ENG';
+      } else {
+        // Switch to English
+        ptElements.forEach(el => el.style.display = 'none');
+        enElements.forEach(el => el.style.display = 'inline');
+        label.innerText = 'PT-BR';
       }
-    </script>
-  </body>
+    }
+  </script>
+</body>
+
 </html>
